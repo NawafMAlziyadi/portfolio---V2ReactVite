@@ -1,5 +1,7 @@
-<!-- BEGIN:nextjs-agent-rules -->
-# This is NOT the Next.js you know
+<!-- BEGIN:project-agent-rules -->
+# React + Vite portfolio
 
-This version has breaking changes — APIs, conventions, and file structure may all differ from your training data. Read the relevant guide in `node_modules/next/dist/docs/` before writing any code. Heed deprecation notices.
-<!-- END:nextjs-agent-rules -->
+- Dev server: `npm run dev` (port 5173)
+- Build: `npm run build` → `dist/`
+- Routing: React Router v7 SPA with hash scroll on home sections
+<!-- END:project-agent-rules -->

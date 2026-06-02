@@ -1,6 +1,6 @@
 # Nawaf Alotaibi — personal brand site
 
-Next.js (App Router) portfolio: hero, about, skills, career timeline, projects, achievements, resume, and contact. **Dark-first** UI with a theme toggle, Tailwind CSS tokens, and Framer Motion (with `prefers-reduced-motion` support).
+React + Vite portfolio: hero, about, skills, career timeline, projects, resume, and contact. **Dark-first** UI with Tailwind CSS tokens and Framer Motion (with `prefers-reduced-motion` support).
 
 ## Prerequisites
 
@@ -14,37 +14,43 @@ npm install
 npm run dev
 ```
 
-Open [http://localhost:3000](http://localhost:3000).
+Open [http://localhost:5173](http://localhost:5173).
 
-## Content & resume
+## Content and resume
 
-- Global copy and lists live in [`lib/site-content.ts`](lib/site-content.ts). Update contact links, achievements, and certifications there before sharing publicly.
-- Navigation and resume path: [`lib/constants.ts`](lib/constants.ts).
+- Global copy and lists live in [`src/lib/site-content.ts`](src/lib/site-content.ts).
+- Navigation and resume path: [`src/lib/constants.ts`](src/lib/constants.ts).
 - Put your PDF at **`public/nawaf-alotaibi-resume.pdf`** so download, preview, and hero CTAs work everywhere.
+- Profile photo: **`public/profile.png`**.
 
 ## Production URL (SEO)
 
-Set `NEXT_PUBLIC_SITE_URL` to your canonical origin (no trailing slash), e.g. `https://yourdomain.com`. This powers `metadataBase`, `sitemap.xml`, and `robots.txt`. Locally it defaults to `http://localhost:3000`.
+Set `VITE_SITE_URL` to your canonical origin (no trailing slash), e.g. `https://yourdomain.com`.
 
 Create `.env.local`:
 
 ```bash
-NEXT_PUBLIC_SITE_URL=https://yourdomain.com
+VITE_SITE_URL=https://yourdomain.com
 ```
+
+Update `public/sitemap.xml` and `public/robots.txt` with your production domain before deploying.
 
 ## Deploy on Vercel
 
 1. Push the repo and import the project in [Vercel](https://vercel.com/).
-2. Add `NEXT_PUBLIC_SITE_URL` under **Environment Variables** for Production (and Preview if you want correct absolute URLs there too).
-3. Deploy; connect your custom domain in project settings.
+2. **Framework preset:** Vite
+3. **Build command:** `npm run build`
+4. **Output directory:** `dist`
+5. Add `VITE_SITE_URL` under Environment Variables for Production.
+6. [`vercel.json`](vercel.json) includes SPA rewrites so `/projects`, `/resume`, and `/contact` work on refresh.
 
-No server or database is required for this version.
+No server or database is required.
 
 ## Scripts
 
-| Command       | Purpose          |
-|---------------|------------------|
-| `npm run dev` | Dev server       |
+| Command | Purpose |
+|---------|---------|
+| `npm run dev` | Dev server |
 | `npm run build` | Production build |
-| `npm run start` | Start prod server locally |
-| `npm run lint`  | ESLint           |
+| `npm run preview` | Preview production build locally |
+| `npm run lint` | ESLint |
